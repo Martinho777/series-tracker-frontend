@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Series Tracker</title>
+  <link rel="stylesheet" href="./css/styles.css">
+</head>
+<body>
+  <header class="encabezado">
+    <h1>Series Tracker</h1>
+    <p>Administra tus series desde una API REST</p>
+  </header>
+
+  <main class="contenedor">
+    <section class="panel-formulario">
+      <h2>Agregar serie</h2>
+      <form id="serieForm">
+        <input type="text" id="titulo" placeholder="Título" required>
+        <input type="text" id="genero" placeholder="Género" required>
+        <input type="number" id="anio" placeholder="Año" required>
+        <input type="number" id="temporadas" placeholder="Temporadas" required>
+        <input type="text" id="imagen" placeholder="URL de imagen">
+        <textarea id="descripcion" placeholder="Descripción"></textarea>
+        <button type="submit">Guardar serie</button>
+      </form>
+    </section>
+
+    <section class="panel-lista">
+      <h2>Listado de series</h2>
+      <div id="listaSeries" class="grid-series"></div>
+    </section>
+  </main>
+
+  <script type="module" src="./js/main.js"></script>
+</body>
+</html>
