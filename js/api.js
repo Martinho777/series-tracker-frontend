@@ -9,3 +9,21 @@ export async function obtenerSeries() {
 
   return await respuesta.json();
 }
+
+export async function crearSerie(datosSerie) {
+  const respuesta = await fetch(`${API_URL}/series`, {
+    method: "POST",
+    headers: {
+      "Content-Type": "application/json"
+    },
+    body: JSON.stringify(datosSerie)
+  });
+
+  const datos = await respuesta.json();
+
+  if (!respuesta.ok) {
+    throw new Error(datos.error || "No se pudo crear la serie");
+  }
+
+  return datos;
+}
