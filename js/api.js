@@ -27,3 +27,21 @@ export async function crearSerie(datosSerie) {
 
   return datos;
 }
+
+export async function eliminarSerie(id) {
+  const respuesta = await fetch(`${API_URL}/series/${id}`, {
+    method: "DELETE"
+  });
+
+  if (!respuesta.ok) {
+    let mensaje = "No se pudo eliminar la serie";
+
+    try {
+      const datos = await respuesta.json();
+      mensaje = datos.error || mensaje;
+    } catch {
+    }
+
+    throw new Error(mensaje);
+  }
+}

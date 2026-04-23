@@ -127,3 +127,24 @@ body {
     grid-template-columns: 1fr;
   }
 }
+
+.acciones-tarjeta {
+  margin-top: 14px;
+  display: flex;
+  gap: 10px;
+}
+
+.btn-eliminar {
+  width: 100%;
+  padding: 10px;
+  border: none;
+  border-radius: 10px;
+  background: #dc2626;
+  color: white;
+  font-weight: bold;
+  cursor: pointer;
+}
+
+.btn-eliminar:hover {
+  background: #b91c1c;
+}

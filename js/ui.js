@@ -1,4 +1,4 @@
-export function renderizarSeries(series) {
+export function renderizarSeries(series, onEliminar) {
   const contenedor = document.getElementById("listaSeries");
 
   contenedor.innerHTML = "";
@@ -20,8 +20,17 @@ export function renderizarSeries(series) {
         <p><strong>Año:</strong> ${serie.anio}</p>
         <p><strong>Temporadas:</strong> ${serie.temporadas}</p>
         <p>${serie.descripcion || "Sin descripción disponible."}</p>
+        <div class="acciones-tarjeta">
+          <button class="btn-eliminar" data-id="${serie.id}">Eliminar</button>
+        </div>
       </div>
     `;
+
+    const botonEliminar = tarjeta.querySelector(".btn-eliminar");
+
+    botonEliminar.addEventListener("click", () => {
+      onEliminar(serie.id);
+    });
 
     contenedor.appendChild(tarjeta);
   });
