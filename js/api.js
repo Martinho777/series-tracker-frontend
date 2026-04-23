@@ -1,7 +1,16 @@
 const API_URL = "http://localhost:8080";
 
-export async function obtenerSeries() {
-  const respuesta = await fetch(`${API_URL}/series`);
+export async function obtenerSeries(filtros = {}) {
+  const params = new URLSearchParams();
+
+  if (filtros.q) params.append("q", filtros.q);
+  if (filtros.sort) params.append("sort", filtros.sort);
+  if (filtros.order) params.append("order", filtros.order);
+  if (filtros.page) params.append("page", filtros.page);
+  if (filtros.limit) params.append("limit", filtros.limit);
+
+  const url = `${API_URL}/series?${params.toString()}`;
+  const respuesta = await fetch(url);
 
   if (!respuesta.ok) {
     throw new Error("No se pudieron obtener las series desde el servidor");

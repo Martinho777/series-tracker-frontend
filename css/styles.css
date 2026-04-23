@@ -163,3 +163,55 @@ body {
 .btn-editar:hover {
   background: #1d4ed8;
 }
+
+.barra-controles {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+  gap: 12px;
+  margin-bottom: 20px;
+}
+
+.barra-controles input,
+.barra-controles select,
+.barra-controles button {
+  width: 100%;
+  padding: 10px;
+  border-radius: 10px;
+  border: 1px solid #4b5563;
+  background: #111827;
+  color: #f9fafb;
+  font-size: 0.95rem;
+}
+
+.barra-controles button {
+  background: #2563eb;
+  border: none;
+  cursor: pointer;
+  font-weight: bold;
+}
+
+.barra-controles button:hover {
+  background: #1d4ed8;
+}
+
+.paginacion {
+  margin-top: 20px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 16px;
+}
+
+.paginacion button {
+  padding: 10px 16px;
+  border: none;
+  border-radius: 10px;
+  background: #374151;
+  color: white;
+  cursor: pointer;
+  font-weight: bold;
+}
+
+.paginacion button:hover {
+  background: #4b5563;
+}

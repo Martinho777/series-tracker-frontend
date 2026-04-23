@@ -28,7 +28,39 @@
 
     <section class="panel-lista">
       <h2>Listado de series</h2>
+
+      <div class="barra-controles">
+        <input type="text" id="busqueda" placeholder="Buscar por título">
+
+        <select id="ordenCampo">
+          <option value="id">Ordenar por ID</option>
+          <option value="titulo">Ordenar por título</option>
+          <option value="anio">Ordenar por año</option>
+          <option value="temporadas">Ordenar por temporadas</option>
+        </select>
+
+        <select id="ordenDireccion">
+          <option value="asc">Ascendente</option>
+          <option value="desc">Descendente</option>
+        </select>
+
+        <select id="limite">
+          <option value="2">2 por página</option>
+          <option value="4" selected>4 por página</option>
+          <option value="6">6 por página</option>
+          <option value="10">10 por página</option>
+        </select>
+
+        <button id="btnBuscar">Aplicar</button>
+      </div>
+
       <div id="listaSeries" class="grid-series"></div>
+
+      <div class="paginacion">
+        <button id="btnAnterior">Anterior</button>
+        <span id="paginaActual">Página 1</span>
+        <button id="btnSiguiente">Siguiente</button>
+      </div>
     </section>
   </main>
 

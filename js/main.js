@@ -2,10 +2,24 @@ import { obtenerSeries, eliminarSerie } from "./api.js";
 import { renderizarSeries, mostrarError } from "./ui.js";
 import { inicializarFormulario, cargarSerieEnFormulario } from "./form.js";
 
+let pagina = 1;
+
+function obtenerFiltrosActuales() {
+  return {
+    q: document.getElementById("busqueda").value.trim(),
+    sort: document.getElementById("ordenCampo").value,
+    order: document.getElementById("ordenDireccion").value,
+    page: pagina,
+    limit: Number(document.getElementById("limite").value)
+  };
+}
+
 async function cargarSeries() {
   try {
-    const series = await obtenerSeries();
+    const filtros = obtenerFiltrosActuales();
+    const series = await obtenerSeries(filtros);
     renderizarSeries(series, manejarEliminacion, manejarEdicion);
+    document.getElementById("paginaActual").textContent = `Página ${pagina}`;
   } catch (error) {
     console.error(error);
     mostrarError("Ocurrió un error al cargar las series.");
@@ -31,7 +45,42 @@ function manejarEdicion(serie) {
   cargarSerieEnFormulario(serie);
 }
 
+function configurarEventosDeFiltros() {
+  document.getElementById("btnBuscar").addEventListener("click", () => {
+    pagina = 1;
+    cargarSeries();
+  });
+
+  document.getElementById("btnAnterior").addEventListener("click", () => {
+    if (pagina > 1) {
+      pagina--;
+      cargarSeries();
+    }
+  });
+
+  document.getElementById("btnSiguiente").addEventListener("click", () => {
+    pagina++;
+    cargarSeries();
+  });
+
+  document.getElementById("limite").addEventListener("change", () => {
+    pagina = 1;
+    cargarSeries();
+  });
+
+  document.getElementById("ordenCampo").addEventListener("change", () => {
+    pagina = 1;
+    cargarSeries();
+  });
+
+  document.getElementById("ordenDireccion").addEventListener("change", () => {
+    pagina = 1;
+    cargarSeries();
+  });
+}
+
 document.addEventListener("DOMContentLoaded", () => {
   cargarSeries();
   inicializarFormulario(cargarSeries);
+  configurarEventosDeFiltros();
 });
