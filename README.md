@@ -64,7 +64,7 @@ La interfaz fue organizada en archivos separados para mantener responsabilidades
 ### 1. Clonar el repositorio
 
 ```bash
-git clone PEGAR_AQUI_LINK_DEL_REPO_FRONTEND
+git clone https://github.com/Martinho777/series-tracker-frontend 
 cd series-tracker-frontend
 ```
 
@@ -79,7 +79,7 @@ En el archivo `js/api.js`, asegúrate de que la constante `API_URL` apunte al ba
 Ejemplo:
 
 ```javascript
-const API_URL = "https://TU_BACKEND_PUBLICADO.onrender.com";
+const API_URL = "https://series-tracker-backend-kh31.onrender.com ";
 ```
 
 Si deseas trabajar localmente, puedes cambiarla temporalmente por:
