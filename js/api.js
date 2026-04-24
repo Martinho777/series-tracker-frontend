@@ -19,6 +19,24 @@ export async function obtenerSeries(filtros = {}) {
   return await respuesta.json();
 }
 
+export async function subirImagen(archivo) {
+  const formData = new FormData();
+  formData.append("image", archivo);
+
+  const respuesta = await fetch(`${API_URL}/upload`, {
+    method: "POST",
+    body: formData
+  });
+
+  const datos = await respuesta.json();
+
+  if (!respuesta.ok) {
+    throw new Error(datos.error || "No se pudo subir la imagen");
+  }
+
+  return datos.image_url;
+}
+
 export async function crearSerie(datosSerie) {
   const respuesta = await fetch(`${API_URL}/series`, {
     method: "POST",
