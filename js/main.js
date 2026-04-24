@@ -1,8 +1,10 @@
 import { obtenerSeries, eliminarSerie } from "./api.js";
 import { renderizarSeries, mostrarError } from "./ui.js";
 import { inicializarFormulario, cargarSerieEnFormulario } from "./form.js";
+import { exportarSeriesCSV } from "./csv.js";
 
 let pagina = 1;
+let seriesActuales = [];
 
 function obtenerFiltrosActuales() {
   return {
@@ -18,6 +20,9 @@ async function cargarSeries() {
   try {
     const filtros = obtenerFiltrosActuales();
     const series = await obtenerSeries(filtros);
+
+    seriesActuales = series;
+
     renderizarSeries(series, manejarEliminacion, manejarEdicion);
     document.getElementById("paginaActual").textContent = `Página ${pagina}`;
   } catch (error) {
@@ -76,6 +81,10 @@ function configurarEventosDeFiltros() {
   document.getElementById("ordenDireccion").addEventListener("change", () => {
     pagina = 1;
     cargarSeries();
+  });
+
+  document.getElementById("btnExportarCSV").addEventListener("click", () => {
+    exportarSeriesCSV(seriesActuales);
   });
 }
 

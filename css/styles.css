@@ -215,3 +215,14 @@ body {
 .paginacion button:hover {
   background: #4b5563;
 }
+
+#btnExportarCSV {
+  background: #059669;
+  border: none;
+  cursor: pointer;
+  font-weight: bold;
+}
+
+#btnExportarCSV:hover {
+  background: #047857;
+}
