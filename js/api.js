@@ -1,4 +1,4 @@
-const API_URL = "http://localhost:8080";
+const API_URL = "https://series-tracker-backend-kh31.onrender.com";
 
 export async function obtenerSeries(filtros = {}) {
   const params = new URLSearchParams();
